@@ -1,0 +1,677 @@
+{
+  "paper_title": "A Common Improved Bound for Asymmetric TSP and Path TSP",
+  "paper_revision": "6f817d29e7cdb8ff84f1c54fa87307fe8707fe6b",
+  "paper_url": "https://arxiv.org/abs/2611.18498",
+  "source_hashes": {
+    "main.tex": "11072b02462c17c668f4d27e1e7822ea34fee08fd822622dd019db0eb01cf6b0",
+    "figures.tex": "92de8f89c9124a06706a900de98cef4c0a95eb7ec4c3fc1ccc4ba2cdfe15ce4a",
+    "references.bib": "59a9cd67cb173f66e9a8227a8759241aef020356d88a4248b567cf12fad5adae",
+    "sections/augmentation.tex": "a440ff5bdb0ea272611c94e6fba5858714d30718dbb68dbbaebfac3f8d50785c",
+    "sections/cover.tex": "be3bf543095ae3fb3e93f2ba00cf086858734e70a628f1c985ff9ab479906c09",
+    "sections/geometry.tex": "c5ddf8bdb06c6d54172d0cb1f4ec408c4db16aa40a191e21487970ac3d480f69",
+    "sections/guarantees.tex": "a5f921465c6b46d328e2cdb34e65a83db723d838ee688f4d28b8dac16c4b7d7e",
+    "sections/introduction.tex": "5a42d832b94d5f4da3f4bcfcaab1027a9abaa90a5446f4ff4fe0fba594103fa1",
+    "sections/overview.tex": "5404001d2ed346b911a79335e00e6d3bff3bd15bc64a44c5d6d361f423b9a6ad",
+    "sections/preliminaries.tex": "19386a62a869c29b88cdad0658eaa767c44b73587d5fd480eb1d6fc80791cca7",
+    "sections/structured-instances.tex": "47500d97f6fb709b99456123d79716065ae7a6da6c59f2fdd7183248be1ab0e2"
+  },
+  "entries": [
+    {
+      "label": "thm:main",
+      "status": "proved",
+      "lean": [
+        {
+          "file": "ATSP/Manuscript.lean",
+          "name": "ATSP.Network.manuscript_approximation_near_limit"
+        },
+        {
+          "file": "ATSP/Manuscript.lean",
+          "name": "ATSP.Network.manuscript_integrality_ratio"
+        },
+        {
+          "file": "ATSP/PathMain.lean",
+          "name": "ATSP.Network.path_approximation_near_limit"
+        },
+        {
+          "file": "ATSP/PathMain.lean",
+          "name": "ATSP.Network.path_integrality_ratio"
+        }
+      ],
+      "note": "Existence and cost of the tour and of the `s`–`t` walk for every positive slack, and both integrality ratios. For the tour, the reduction to laminar instances is assumed for the given instance; it takes the place of the strong-connectivity hypothesis."
+    },
+    {
+      "label": "thm:intro-transfer",
+      "status": "proved",
+      "lean": [
+        {
+          "file": "ATSP/PathClassical.lean",
+          "name": "ATSP.Network.standard_vertebrate_tour"
+        },
+        {
+          "file": "ATSP/PathClassical.lean",
+          "name": "ATSP.Network.standard_vertebrate_path_transfer"
+        },
+        {
+          "file": "ATSP/PathEnvelope.lean",
+          "name": "ATSP.path_transfer_vertebrate_eq_tour_iff"
+        }
+      ],
+      "note": "The same Lean theorems as for Theorem 7.1."
+    },
+    {
+      "label": "prop:laminar",
+      "status": "assumed",
+      "lean": [
+        {
+          "file": "ATSP/Manuscript.lean",
+          "name": "ATSP.Network.StronglyLaminarReduction"
+        },
+        {
+          "file": "ATSP/Manuscript.lean",
+          "name": "ATSP.Network.LaminarPathExistence"
+        }
+      ],
+      "note": "Cited in the paper: TV25, Theorem 7.4 and Lemma 7.5."
+    },
+    {
+      "label": "lem:coverage",
+      "status": "partial",
+      "lean": [
+        {
+          "file": "ATSP/LaminarPaths.lean",
+          "name": "ATSP.Network.LaminarPaths.coverage_identity"
+        },
+        {
+          "file": "ATSP/LaminarPaths.lean",
+          "name": "ATSP.Network.canonical_cut_charge"
+        },
+        {
+          "name": "ATSP.Network.LaminarPaths.diameter_bounds",
+          "file": "ATSP/PathDualAccounting.lean"
+        },
+        {
+          "name": "ATSP.Network.path_coverage_mono",
+          "file": "ATSP/Lifting.lean"
+        }
+      ],
+      "note": "The identity, `cov ≤ d_W ≤ M_W` and the monotonicity of coverage are proved. Missing: `d_W = 0` implies `M_W = 0`."
+    },
+    {
+      "label": "lem:witness",
+      "status": "partial",
+      "lean": [
+        {
+          "file": "ATSP/QuotientWitness.lean",
+          "name": "ATSP.Network.LaminarWitnessExistence"
+        },
+        {
+          "file": "ATSP/QuotientWitness.lean",
+          "name": "ATSP.Network.missed_private_witness"
+        }
+      ],
+      "note": "The case of a connected backbone is an assumed result. From it Lean derives the witness for the contracted graph with private vertices. Missing: the statement for an arbitrary hitting set."
+    },
+    {
+      "label": "lem:relative",
+      "status": "partial",
+      "lean": [
+        {
+          "file": "ATSP/FlowExchange.lean",
+          "name": "ATSP.exists_locked_point"
+        },
+        {
+          "file": "ATSP/CoverNormalize.lean",
+          "name": "ATSP.cover_rational_locked"
+        }
+      ],
+      "note": "Proved for a feasible system of finitely many rational linear constraints, each bounded on the feasible set. Missing: the version with a separation oracle, and valid inequalities that are not among the given constraints."
+    },
+    {
+      "label": "par:augmentation-output",
+      "status": "proved",
+      "lean": [
+        {
+          "file": "ATSP/Augmentation.lean",
+          "name": "ATSP.Network.Augments"
+        },
+        {
+          "file": "ATSP/Paper.lean",
+          "name": "ATSP.Network.augments_iff_connected_union"
+        }
+      ],
+      "note": "Definition of an augmentation; Lean proves that it is equivalent to internal balance and connectivity of the union.",
+      "title": "Augmentations"
+    },
+    {
+      "label": "lem:prices",
+      "status": "proved",
+      "lean": [
+        {
+          "file": "ATSP/Transport.lean",
+          "name": "ATSP.bounded_endpoint_prices"
+        },
+        {
+          "file": "ATSP/LaminarTransport.lean",
+          "name": "ATSP.Network.LaminarPaths.transport_values"
+        }
+      ],
+      "note": "From the transportation input. Covers ports of zero marginal as well."
+    },
+    {
+      "label": "lem:fresh",
+      "status": "proved",
+      "lean": [
+        {
+          "file": "ATSP/LaminarPaths.lean",
+          "name": "ATSP.Network.LaminarPaths.diameter_seed"
+        },
+        {
+          "file": "ATSP/LaminarRegions.lean",
+          "name": "ATSP.Network.LaminarPaths.transport_seed"
+        }
+      ],
+      "note": "`diameter_seed` gives the first backbone and `transport_seed` the second. The bound `(2-r) d_W` is the combination of the two bounds in `diameter_seed`."
+    },
+    {
+      "label": "lem:private",
+      "status": "partial",
+      "lean": [
+        {
+          "file": "ATSP/PrivateExterior.lean",
+          "name": "ATSP.Network.paired_exterior_balanced"
+        },
+        {
+          "file": "ATSP/PrivateExterior.lean",
+          "name": "ATSP.Network.paired_exterior_incoming"
+        },
+        {
+          "file": "ATSP/QuotientWitness.lean",
+          "name": "ATSP.Network.missed_private_witness"
+        },
+        {
+          "name": "ATSP.Network.missed_paired_incoming",
+          "file": "ATSP/LaminarQuotient.lean"
+        },
+        {
+          "name": "ATSP.Network.restore_paired_circuit",
+          "file": "ATSP/PrivateRestoration.lean"
+        },
+        {
+          "name": "ATSP.Network.paired_split_real_attachment",
+          "file": "ATSP/PrivateRestoration.lean"
+        }
+      ],
+      "note": "Proved: cuts keep their value (i), a private visit is replaced at its assigned cost (ii), the witness exists, and a circuit with a private visit also visits the real backbone (iii). Missing: the total cost `M_W + e_W` before contraction, and the claim about every segment between two consecutive private visits."
+    },
+    {
+      "label": "eq:transport-bounds",
+      "status": "proved",
+      "lean": [
+        {
+          "file": "ATSP/RegionSeeds.lean",
+          "name": "ATSP.Network.ProperTransport.regionExterior_eq"
+        },
+        {
+          "file": "ATSP/Paper.lean",
+          "name": "ATSP.Network.LaminarPaths.regionExterior_le"
+        }
+      ],
+      "note": "`e_W ≤ d` for every bound `d` on the fixed paths.",
+      "title": "Bound on the exterior cost"
+    },
+    {
+      "label": "thm:cover",
+      "status": "proved",
+      "lean": [
+        {
+          "file": "ATSP/CoverAssemble.lean",
+          "name": "ATSP.Network.subtour_cover"
+        }
+      ],
+      "note": "From the linear programming, max-flow and rounding inputs. Costs may be negative on every arc that meets `B₀`, not only on arcs at private vertices."
+    },
+    {
+      "label": "lem:repair",
+      "status": "partial",
+      "lean": [
+        {
+          "file": "ATSP/Cover.lean",
+          "name": "ATSP.repair_accounting"
+        },
+        {
+          "file": "ATSP/CoverPrice.lean",
+          "name": "ATSP.Network.cover_hub_prices"
+        },
+        {
+          "file": "ATSP/Cover.lean",
+          "name": "ATSP.cover_cost"
+        }
+      ],
+      "note": "The arithmetic and the price of one repair route are proved separately. Missing: the lemma as one statement about the construction. The bound it serves, `c(F) ≤ 2cᵀx`, is part of Theorem 5.1."
+    },
+    {
+      "label": "lem:normalization",
+      "status": "partial",
+      "lean": [
+        {
+          "file": "ATSP/CoverNormalize.lean",
+          "name": "ATSP.Network.cover_normalized_parts"
+        },
+        {
+          "name": "ATSP.Network.cover_upper_optimum",
+          "file": "ATSP/CoverNormalize.lean"
+        },
+        {
+          "name": "ATSP.Network.cover_minimum_atom",
+          "file": "ATSP/CoverNormalize.lean"
+        },
+        {
+          "name": "ATSP.Network.cover_atoms_contraction_acyclic",
+          "file": "ATSP/CoverContraction.lean"
+        }
+      ],
+      "note": "Every claim is proved, but the maximality of `μ_i` only for one part at a time (`cover_upper_optimum`). Missing: the same maximality for the final witness."
+    },
+    {
+      "label": "lem:packing",
+      "status": "proved",
+      "lean": [
+        {
+          "file": "ATSP/CoverPacking.lean",
+          "name": "ATSP.Network.half_hub_paths"
+        }
+      ],
+      "note": "From the max-flow input. The packing is a list of equally many `r`–`w` and `w`–`r` paths with one common weight."
+    },
+    {
+      "label": "lem:capped",
+      "status": "partial",
+      "lean": [
+        {
+          "file": "ATSP/CappedOptimal.lean",
+          "name": "ATSP.Network.optimized_connector_half"
+        },
+        {
+          "file": "ATSP/CoverCappedPaths.lean",
+          "name": "ATSP.Network.capped_paired_paths"
+        }
+      ],
+      "note": "Both halves are proved: the best capped flow carries at least 1/2, and the walks with their detours exist. Missing: the lemma as one statement. The halves are joined inside the proof of Theorem 5.1."
+    },
+    {
+      "label": "thm:merge",
+      "status": "partial",
+      "lean": [
+        {
+          "file": "ATSP/MergeBound.lean",
+          "name": "ATSP.Network.merge_with_stored_passages"
+        },
+        {
+          "file": "ATSP/MergeInitialization.lean",
+          "name": "ATSP.Network.merge_maximal_initialization"
+        }
+      ],
+      "note": "The output, its connectivity, the degree and cost bounds of the cover, and the bound on the passage prices `c_pass` of the local circuits are proved. Missing: the bound for the lifted cost `c_lift` itself. Lean starts from a best initialization in a finite set, where the paper restarts."
+    },
+    {
+      "label": "lem:restart",
+      "status": "partial",
+      "lean": [
+        {
+          "file": "ATSP/Merging.lean",
+          "name": "ATSP.restart_potential"
+        },
+        {
+          "file": "ATSP/Merging.lean",
+          "name": "ATSP.restart_count"
+        }
+      ],
+      "note": "The potential argument and the bound on the number of restarts are proved for abstract numbers. Missing: that the restarts of the construction satisfy their hypotheses."
+    },
+    {
+      "label": "cor:vertebrate",
+      "status": "open",
+      "lean": [],
+      "note": "No Lean counterpart. The Lean proofs of the main results do not need it."
+    },
+    {
+      "label": "thm:augment",
+      "status": "partial",
+      "lean": [
+        {
+          "file": "ATSP/Manuscript.lean",
+          "name": "ATSP.Network.LaminarPaths.augmentation"
+        },
+        {
+          "file": "ATSP/Paper.lean",
+          "name": "ATSP.Network.LaminarPaths.paper_augmentation"
+        }
+      ],
+      "note": "Proved for `θ = 3/4`, the value used for Theorem 1.1. Missing: other values of `θ`."
+    },
+    {
+      "label": "lem:joining",
+      "status": "partial",
+      "lean": [
+        {
+          "file": "ATSP/Restoration.lean",
+          "name": "ATSP.Network.restoration_attaches"
+        },
+        {
+          "file": "ATSP/Lifting.lean",
+          "name": "ATSP.Network.lift_quotient_reach"
+        }
+      ],
+      "note": "The connectivity argument is proved in the form that Theorem 6.4 uses. Missing: the lemma for an arbitrary Eulerian multigraph and family of regions."
+    },
+    {
+      "label": "lem:lifting",
+      "status": "partial",
+      "lean": [
+        {
+          "file": "ATSP/RegionConnectivity.lean",
+          "name": "ATSP.Network.MergedRegionCircuits.child_has_passage"
+        },
+        {
+          "file": "ATSP/RegionConnectivity.lean",
+          "name": "ATSP.Network.restored_quotient_spans"
+        },
+        {
+          "file": "ATSP/RegionSeeds.lean",
+          "name": "ATSP.Network.choose_region_child_seed"
+        }
+      ],
+      "note": "Proved for the lift in Theorem 6.4: every child has a charged passage, the chosen component covers it, and the contracted graph is spanned. Missing: one statement with all claims of the lemma."
+    },
+    {
+      "label": "lem:scalar",
+      "status": "partial",
+      "lean": [
+        {
+          "file": "ATSP/Scalar.lean",
+          "name": "ATSP.Parameters.scalar_bound"
+        },
+        {
+          "file": "ATSP/Augmentation.lean",
+          "name": "ATSP.ChildPrices.charge"
+        }
+      ],
+      "note": "Lean proves the weaker inequality that Theorem 6.4 needs: the cost of a child before the paper replaces it by the larger left-hand side of the lemma. Missing: the inequality as the paper states it."
+    },
+    {
+      "label": "eq:parameters",
+      "status": "proved",
+      "lean": [
+        {
+          "file": "ATSP/Paper.lean",
+          "name": "ATSP.paper_parameters_valid"
+        },
+        {
+          "file": "ATSP/Paper.lean",
+          "name": "ATSP.augmentationBudget_paper"
+        }
+      ],
+      "note": "Translation of the parameter conditions, with `q = ρ - 2`.",
+      "title": "Parameter conditions"
+    },
+    {
+      "label": "subsec:augmentation-runtime",
+      "status": "excluded",
+      "lean": [],
+      "note": "Running time and output size are out of scope.",
+      "title": "Running time of the augmentation"
+    },
+    {
+      "label": "thm:path-transfer",
+      "status": "proved",
+      "lean": [
+        {
+          "file": "ATSP/PathClassical.lean",
+          "name": "ATSP.Network.standard_vertebrate_tour"
+        },
+        {
+          "file": "ATSP/PathClassical.lean",
+          "name": "ATSP.Network.standard_vertebrate_path_transfer"
+        },
+        {
+          "file": "ATSP/PathEnvelope.lean",
+          "name": "ATSP.path_transfer_vertebrate_eq_tour_iff"
+        }
+      ],
+      "note": "From the standard regional recursion (TV25, Lemma 7.13). Gives the tour factor as well, and the exact condition under which both factors agree."
+    },
+    {
+      "label": "lem:path-completion",
+      "status": "proved",
+      "lean": [
+        {
+          "file": "ATSP/VertebrateTransfer.lean",
+          "name": "ATSP.Network.RegionalAugmentationBound"
+        },
+        {
+          "file": "ATSP/RegionalAugmentation.lean",
+          "name": "ATSP.Network.regional_augmentation_original_tour"
+        },
+        {
+          "file": "ATSP/PathTransfer.lean",
+          "name": "ATSP.Network.path_transfer"
+        },
+        {
+          "file": "ATSP/PathRouteExtraction.lean",
+          "name": "ATSP.Network.PathNormalizedData.component_routes_from_fixed_paths"
+        },
+        {
+          "file": "ATSP/PathCompletion.lean",
+          "name": "ATSP.Network.complete_path_cost_potential"
+        },
+        {
+          "file": "ATSP/PathEnvelope.lean",
+          "name": "ATSP.twoWalk_completion_bound"
+        },
+        {
+          "name": "ATSP.path_transfer_eq_tour_iff",
+          "file": "ATSP/PathEnvelope.lean"
+        },
+        {
+          "name": "ATSP.path_transfer_two_eq_tour_iff",
+          "file": "ATSP/PathEnvelope.lean"
+        }
+      ],
+      "note": "From path normalization and, for the tour, the laminar reduction. `RegionalAugmentationBound` is the hypothesis of the lemma."
+    },
+    {
+      "label": "par:classical-internalization",
+      "status": "proved",
+      "lean": [
+        {
+          "file": "ATSP/VertebrateTransfer.lean",
+          "name": "ATSP.Network.PriorRegionalTourBound.to_completion"
+        },
+        {
+          "file": "ATSP/BoundaryRestriction.lean",
+          "name": "ATSP.Network.augments_restrictArcs"
+        },
+        {
+          "file": "ATSP/LaminarReweighting.lean",
+          "name": "ATSP.Network.StronglyLaminar.increaseRegionWeight_no_crossing"
+        }
+      ],
+      "note": "A larger weight on the region itself keeps the nice paths, their costs and all budgets below the region. An output within the budget then has no arc that leaves the region.",
+      "title": "Keeping the added arcs inside the region"
+    },
+    {
+      "label": "lem:prior-refined-augmentation",
+      "status": "proved",
+      "lean": [
+        {
+          "file": "ATSP/VertebrateTransfer.lean",
+          "name": "ATSP.Network.TV25RefinedRecursiveInput"
+        },
+        {
+          "file": "ATSP/VertebrateTransfer.lean",
+          "name": "ATSP.Network.refined_delta_parameters"
+        },
+        {
+          "file": "ATSP/VertebrateTransfer.lean",
+          "name": "ATSP.Network.refined_regional_augmentation"
+        }
+      ],
+      "note": "From the refined regional recursion (TV25, Exercises 7.5–7.6), which the paper cites too."
+    },
+    {
+      "label": "cor:path-vygen-refined",
+      "status": "proved",
+      "lean": [
+        {
+          "file": "ATSP/PathClassical.lean",
+          "name": "ATSP.Network.classical_path_approximation"
+        },
+        {
+          "file": "ATSP/PathClassical.lean",
+          "name": "ATSP.Network.classical_path_integrality"
+        },
+        {
+          "file": "ATSP/PathClassical.lean",
+          "name": "ATSP.limiting_ratio_lt_classical_path_ratio"
+        }
+      ],
+      "note": "From the refined regional recursion, Vygen’s algorithm (Vyg26, Theorem 3) and path normalization."
+    },
+    {
+      "label": "lem:hub-gate",
+      "status": "open",
+      "lean": [],
+      "note": "No Lean counterpart. The Lean proofs of the main results do not need it."
+    },
+    {
+      "label": "lem:hub-closure",
+      "status": "open",
+      "lean": [],
+      "note": "No Lean counterpart. The Lean proofs of the main results do not need it."
+    },
+    {
+      "label": "thm:hub-criterion",
+      "status": "open",
+      "lean": [],
+      "note": "No Lean counterpart. The Lean proofs of the main results do not need it."
+    },
+    {
+      "label": "cor:hub-dispersion",
+      "status": "open",
+      "lean": [],
+      "note": "No Lean counterpart. The Lean proofs of the main results do not need it."
+    },
+    {
+      "label": "lem:hub-replacement",
+      "status": "open",
+      "lean": [],
+      "note": "No Lean counterpart. The Lean proofs of the main results do not need it."
+    },
+    {
+      "label": "thm:hub-single-ports",
+      "status": "open",
+      "lean": [],
+      "note": "No Lean counterpart. The Lean proofs of the main results do not need it."
+    },
+    {
+      "label": "Path guarantees",
+      "status": "open",
+      "lean": [],
+      "note": "A remark about the path version of Appendix A. No Lean counterpart."
+    }
+  ],
+  "external_inputs": [
+    {
+      "name": "ATSP.TransportationLP",
+      "file": "ATSP/LaminarTransport.lean",
+      "source": "TV25 Theorems 2.2, 3.10, 4.1",
+      "note": "Rational transportation optimizer with real objective and dual prices. Rational-vertex or scaled integral-transport correspondence and dual attainment are part of the assumed contract."
+    },
+    {
+      "name": "ATSP.CoverLinearProgramming",
+      "file": "ATSP/CoverLP.lean",
+      "source": "TV25 Theorem 2.2",
+      "note": "Finite rational LP optimum after affine/free-variable/max-to-min encoding. Feasibility and objective boundedness are explicit; separation-oracle execution is outside scope."
+    },
+    {
+      "name": "ATSP.Network.CoverMaxFlow",
+      "file": "ATSP/CoverPacking.lean",
+      "source": "TV25 Theorem 2.5 and Corollary 2.6",
+      "note": "Rational exact-value flow, including denominator scaling, integrality, down-scaling and cut-orientation/loop correspondence. Calls supply cut bounds and request value 1/2."
+    },
+    {
+      "name": "ATSP.BoundedCirculationRounding",
+      "file": "ATSP/GateRounding.lean",
+      "source": "TV25 Theorems 3.10--3.11",
+      "note": "Bounded circulation rounding with signed real costs. Finite-endpoint and loop correspondence belong to the assumed contract; the gated-network call is finite and loopless."
+    },
+    {
+      "name": "ATSP.Network.LaminarWitnessExistence",
+      "file": "ATSP/QuotientWitness.lean",
+      "source": "TV25 Definition 8.3 and Lemma 8.7",
+      "note": "Connected-backbone witness with rational output. Scaled integral-circulation correspondence belongs to the assumed contract; quotient calls are loopless."
+    },
+    {
+      "name": "ATSP.Network.LaminarPathExistence",
+      "file": "ATSP/Manuscript.lean",
+      "source": "TV25 Lemma 7.5",
+      "note": "One source-global simple path can be used at every containing region. Loop deletion and graph representation correspondence belong to the assumed construction."
+    },
+    {
+      "name": "ATSP.Network.StronglyLaminarReduction",
+      "file": "ATSP/Manuscript.lean",
+      "source": "TV25 Theorem 7.4 and its proof",
+      "note": "Instance-specific same-V exact LP/cost transfer on the source domain. Construction with the source nonnegative-cost/connectivity hypotheses and graph-model correspondence remains assumed."
+    },
+    {
+      "file": "ATSP/PathNormalization.lean",
+      "name": "ATSP.Network.PathNormalizationExistence",
+      "source": "TV25 Lemmas 9.9, 9.10, 9.16; finite LP and complementary slackness",
+      "note": "Rational optimal primal, positive support with exact embedding, and minimum-gap dual chosen on that support. SCC and two-path properties are supplied by this composite input; the initial-walk cost bound is proved."
+    },
+    {
+      "file": "ATSP/VertebrateTransfer.lean",
+      "name": "ATSP.Network.TV25StandardRecursiveInput",
+      "source": "TV25 Definition 7.7, Lemmas 7.5 and 7.13, Algorithm 7.8",
+      "note": "Regional balance, connectivity to an arbitrary backbone meeting W, and the standard cost bound. One simple nice-path family is selected before all positive dual weights. PriorRegionalTourBound.to_completion proves internal support by increasing the own-region weight and restricting the output. The source recursion remains external."
+    },
+    {
+      "file": "ATSP/VertebrateTransfer.lean",
+      "name": "ATSP.Network.TV25RefinedRecursiveInput",
+      "source": "TV25 Exercises 7.5-7.6",
+      "note": "Regional balance, connectivity and the refined delta-dependent cost bound, with a simple nice-path family selected before all positive dual weights. Boundary internalization and the rho conversion are proved. The refined source recursion remains external."
+    },
+    {
+      "file": "ATSP/PathClassical.lean",
+      "name": "ATSP.Network.Vyg26VertebrateInput",
+      "source": "Vyg26 Theorem 3",
+      "note": "Standard (2,eta) vertebrate-pair guarantee with eta=alpha+1 and eta>4+2 sqrt(2). Nonsingleton hitting and the singleton term are retained; loop representation correspondence remains assumed."
+    }
+  ],
+  "audited_theorems": [
+    "ATSP.Network.LaminarPaths.paper_augmentation",
+    "ATSP.Network.LaminarPaths.paper_transfer_input",
+    "ATSP.Network.manuscript_approximation_near_limit",
+    "ATSP.Network.manuscript_integrality_ratio",
+    "ATSP.Network.path_transfer",
+    "ATSP.Network.path_approximation_near_limit",
+    "ATSP.Network.path_integrality_ratio",
+    "ATSP.Network.standard_vertebrate_path_transfer",
+    "ATSP.Network.classical_path_approximation",
+    "ATSP.Network.classical_path_integrality",
+    "ATSP.Network.PriorRegionalTourBound.to_completion",
+    "ATSP.Network.PriorRegionalCompletion.to_regional",
+    "ATSP.Network.standard_regional_augmentation",
+    "ATSP.Network.refined_regional_augmentation",
+    "ATSP.Network.balanced_restrictArcs",
+    "ATSP.Network.weakReach_restrictArcs",
+    "ATSP.Network.augments_restrictArcs",
+    "ATSP.Network.multisetCost_restrictArcs_le",
+    "ATSP.Network.StronglyLaminar.increaseRegionWeight_no_crossing",
+    "ATSP.Network.StronglyLaminar.increaseRegionWeight_multisetCost_eq_of_inside",
+    "ATSP.Network.StronglyLaminar.increaseRegionWeight_regionVolume",
+    "ATSP.Network.StronglyLaminar.increaseRegionWeight_regionCoverage",
+    "ATSP.Network.LaminarPaths.augmentedCost_increaseRegionWeight"
+  ],
+  "paper_version": "1"
+}

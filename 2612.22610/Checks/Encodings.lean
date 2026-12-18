@@ -1,0 +1,45 @@
+import DirectedSteiner.Encodings
+
+open DirectedSteiner Encoding
+
+#print axioms periodic
+#print axioms shifted
+#print axioms detect
+#print axioms combination
+#print axioms graph_card
+#print axioms diff_range
+#print axioms slice
+#print axioms chunk_product
+#print axioms chunk_size
+#print axioms plan
+#print axioms dot_eq
+#print axioms diagonal
+#print axioms off
+#print axioms matching
+#print axioms indices
+#print axioms dimension
+#print axioms enumerable
+#print axioms log_power
+#print axioms exponent_bound
+#print axioms vectors
+#print axioms turn
+#print axioms inverse
+#print axioms linear
+#print axioms cancel
+#print axioms Matching.expand
+#print axioms Matching.cancel_all
+#print axioms Matching.xor_identity
+#print axioms Matching.reindex
+#print axioms Matching.coincide
+#print axioms Matching.blank
+#print axioms Matching.true_claim
+#print axioms Matching.false_claim
+#print axioms Matching.project
+#print axioms universe_size
+#print axioms bit_size
+#print axioms length_bound
+#print axioms work
+#print axioms Matching.entry_size
+#print axioms Matching.bit_image
+#print axioms Matching.table
+#print axioms record

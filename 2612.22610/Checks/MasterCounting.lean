@@ -1,0 +1,50 @@
+import DirectedSteiner.MasterCounting
+
+open DirectedSteiner
+
+#print axioms Layered.prune
+#print axioms Protocol.feasible
+#print axioms Protocol.Path.unique
+#print axioms Protocol.Path.agree
+#print axioms Protocol.extract
+#print axioms Protocol.private_charge
+#print axioms Protocol.terminal_source
+#print axioms Protocol.charged
+#print axioms Protocol.last_count
+#print axioms Protocol.final_bound
+#print axioms Protocol.cylinder_card
+#print axioms Protocol.output_bound
+#print axioms Protocol.flaggedAt_mem
+#print axioms Protocol.flagged_count
+#print axioms Protocol.unflagged_count
+#print axioms Protocol.covered
+#print axioms Protocol.raw_count
+#print axioms Protocol.coverage_bound
+#print axioms Protocol.recovery
+#print axioms Protocol.sound
+#print axioms Protocol.product_card
+#print axioms Protocol.layer_card
+#print axioms Protocol.planted_bill
+#print axioms Protocol.realize_spans
+#print axioms Protocol.realize_tree
+#print axioms Protocol.complete
+#print axioms Protocol.counting
+#print axioms Protocol.common_error
+#print axioms Protocol.vertices
+#print axioms Protocol.vertices_bound
+#print axioms Sharp.sharpness
+#print axioms Ports.up
+#print axioms Ports.point_unique
+#print axioms Ports.degree
+#print axioms Ports.bundles_bill
+#print axioms Ports.project_cost
+#print axioms Ports.expand_cost
+#print axioms Ports.vertices
+#print axioms Ports.arcs
+#print axioms Ports.expand_spans
+#print axioms Ports.project_fraction
+#print axioms Protocol.unit_feasible
+#print axioms Protocol.unit_complete
+#print axioms Protocol.unit_sound
+#print axioms Protocol.bounded
+#print axioms Protocol.common_unit
